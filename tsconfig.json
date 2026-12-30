@@ -1,0 +1,9 @@
+{
+  "include": ["app", "pruebas", "servidor", "semilla", "pase", "*.ts", ".react-router/types/**/*"],
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable", "ESNext.Disposable"], "module": "ESNext", "moduleResolution": "Bundler",
+    "jsx": "react-jsx", "types": ["node", "vite/client", "react/experimental"], "rootDirs": [".", "./.react-router/types"],
+    "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true, "noUnusedParameters": true, "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true, "verbatimModuleSyntax": true, "allowImportingTsExtensions": true, "skipLibCheck": true, "resolveJsonModule": true, "noEmit": true
+  }
+}

@@ -1,0 +1,98 @@
+# RNF13 · Con cada cambio que se sube, GitHub baja el proyecto en una computadora limpia y corre todas las pruebas.
+# No usa claves ni las fotos de FRODA: las que hacen falta se dibujan (semilla/carpeta-de-fotos.ts).
+name: Pruebas
+
+on:
+  push:
+    branches-ignore: ['respaldo/**']
+  workflow_dispatch:
+
+# Si se sube otro cambio a la misma rama, la corrida anterior ya no importa. En main cada versión se prueba entera.
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  codigo:
+    name: Código y base de datos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Cada acción va fijada a un commit: una etiqueta se puede mover, y correría algo que nadie miró.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .node-version, cache: npm }
+      - name: Instalar
+        run: npm ci --no-fund
+      - name: Tipos
+        run: npm run tipos
+      - name: Reglas
+        run: npm run prueba:unidad
+      - name: Base de datos
+        run: npm run prueba:modulo
+      - name: Compilar
+        run: npm run build
+      - name: Dependencias sin fallas conocidas
+        run: npm audit --omit=dev
+
+  # RNF13 · Lo mismo que se sube a Vercel, con un PostgreSQL como el de internet. No usa ninguna cuenta ni ninguna clave.
+  publicada:
+    name: Como en internet
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .node-version, cache: npm }
+      - name: Instalar
+        run: npm ci --no-fund
+      - name: Base de datos, en PostgreSQL
+        run: npm run prueba:postgres
+      - name: Armarla con el programa de Vercel
+        run: npm run prueba:vercel
+      - name: Bajar el navegador
+        run: npx playwright install --only-shell chromium
+      - name: Probar la publicada
+        run: npm run prueba:publicada
+      - name: Guardar las capturas de lo que falló
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: Capturas de la publicada, path: resultados, retention-days: 7, if-no-files-found: ignore }
+
+  navegador:
+    name: ${{ matrix.nombre }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # La imagen oficial de Playwright ya trae los navegadores. Instalarlos en cada corrida dependía de un servidor de Ubuntu que a veces va lentísimo.
+    # Va fijada a su huella, y es la misma versión que usa la tienda: si se sube una, se sube la otra.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+      options: --user 1001 --ipc=host --init
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: 'Chrome de celular, 1', pruebas: --project=celular --shard=1/2 }
+          - { nombre: 'Chrome de celular, 2', pruebas: --project=celular --shard=2/2 }
+          - { nombre: 'Safari de iPhone, 1', pruebas: --project=iphone --shard=1/2 }
+          - { nombre: 'Safari de iPhone, 2', pruebas: --project=iphone --shard=2/2 }
+          # De a una por vez: otra prueba al lado cambiaría los tiempos.
+          - { nombre: Velocidad, pruebas: --project=velocidad --workers=1 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .node-version, cache: npm }
+      - name: Instalar
+        run: npm ci --no-fund
+      - name: Probar la tienda
+        run: npx playwright test ${{ matrix.pruebas }}
+      - name: Guardar las capturas de lo que falló
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: 'Capturas de ${{ matrix.nombre }}', path: resultados, retention-days: 7, if-no-files-found: ignore }

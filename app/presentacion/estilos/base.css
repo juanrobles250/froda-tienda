@@ -1,0 +1,167 @@
+/* Base de diseño de FRODA. Colores, letras y medidas del manual de marca: ver marca.md de la guía. */
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fuentes/cormorant.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fuentes/cormorant-cursiva.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../fuentes/instrument.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../fuentes/instrument-semi.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+/* Mientras bajan las letras se usa una del teléfono, ajustada a las mismas medidas: así la página no salta. */
+@font-face { font-family: 'Cormorant respaldo'; src: local('Georgia'); size-adjust: 88.7%; ascent-override: 104.2%; descent-override: 32.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Cormorant respaldo'; src: local('Georgia Italic'), local('Georgia-Italic'); font-style: italic; size-adjust: 78.2%; ascent-override: 118.2%; descent-override: 36.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument respaldo'; src: local('Arial'); size-adjust: 100.9%; ascent-override: 96.1%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument respaldo'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 600; size-adjust: 103.4%; ascent-override: 93.8%; descent-override: 24.2%; line-gap-override: 0%; }
+/* Los Android no traen Georgia ni Arial: tienen Noto Serif y Roboto, que miden distinto. */
+@font-face { font-family: 'Cormorant respaldo android'; src: local('Noto Serif'), local('NotoSerif'), local('NotoSerif-Regular'); size-adjust: 82.8%; ascent-override: 111.6%; descent-override: 34.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Cormorant respaldo android'; src: local('Noto Serif Italic'), local('NotoSerif-Italic'); font-style: italic; size-adjust: 76.8%; ascent-override: 120.3%; descent-override: 37.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument respaldo android'; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 101.8%; ascent-override: 95.3%; descent-override: 24.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument respaldo android'; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); font-weight: 600; size-adjust: 103.1%; ascent-override: 94.1%; descent-override: 24.2%; line-gap-override: 0%; }
+
+:root {
+  --bordo: #6E1F36; --rosa: #EC548A; --arena: #EDE4D3; --marfil: #FBF7EF; --espresso: #2B2420; --tinta: #6B5F55; --linea: #C2B29A;
+  --serif: 'Cormorant Garamond', 'Cormorant respaldo', 'Cormorant respaldo android', Georgia, serif;
+  --sans: 'Instrument Sans', 'Instrument respaldo', 'Instrument respaldo android', Arial, sans-serif;
+  --margen: 20px; --seccion: 72px; --encabezado: 60px; --columnas: 32px;
+  --entrada: cubic-bezier(.4, 0, .18, 1); --trazo: cubic-bezier(.45, 0, .55, 1);
+  --abajo: env(safe-area-inset-bottom, 0px);
+}
+@media (max-width: 359px) { :root { --margen: 16px; } }
+@media (min-width: 700px) { :root { --margen: 24px; } }
+@media (min-width: 1024px) { :root { --seccion: 120px; --columnas: 64px; --encabezado: 72px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+p { text-wrap: pretty; }
+html { background: var(--marfil); color: var(--espresso); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--encabezado) + 16px); }
+/* Lo que se elige con el teclado no queda debajo de la barra de abajo. */
+html:has(.barra-compra) { scroll-padding-bottom: 96px; }
+html:has(.panel-guardar) { scroll-padding-bottom: 128px; }
+html:has(dialog[open]:modal) { overflow: hidden; }
+@media (min-width: 1024px) { html { scrollbar-gutter: stable; } }
+body { font: 400 15px/24px var(--sans); font-variant-numeric: lining-nums; min-height: 100svh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
+main { flex: 1; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+a { color: inherit; touch-action: manipulation; }
+ul, ol { list-style: none; padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--bordo); outline-offset: 3px; }
+main:focus-visible, .hoja:focus-visible { outline: 0; }
+.sobre-bordo :focus-visible, .sobre-bordo:focus-visible { outline-color: var(--marfil); }
+[hidden] { display: none !important; }
+
+/* Letras. Cormorant aparece poco y grande; Instrument, chica y con aire, hace todo lo demás. */
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--bordo); text-wrap: balance; overflow-wrap: anywhere; }
+.titulo { font-size: 34px; line-height: 36px; letter-spacing: -.01em; }
+.titulo em, .titulo-escena em { display: block; }
+.titulo-escena { font-size: 38px; line-height: 38px; letter-spacing: -.015em; }
+.subtitulo { font-size: 26px; line-height: 28px; }
+.bajada { font-size: 18px; line-height: 28px; }
+.etiqueta { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.suave { color: var(--tinta); }
+.fuerte { font-weight: 600; }
+.precio { font-variant-numeric: lining-nums tabular-nums; }
+.parrafo { max-width: 65ch; text-wrap: pretty; }
+.parrafo + .parrafo { margin-top: 12px; }
+.renglones { white-space: pre-line; overflow-wrap: anywhere; }
+.enlace { color: var(--bordo); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.enlace:hover { text-decoration-thickness: 2px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.volanta { display: flex; align-items: center; gap: 12px; color: var(--bordo); }
+.volanta::before { content: ''; width: 24px; height: 2px; background: var(--rosa); flex: none; }
+.icono { flex: none; }
+@media (min-width: 1024px) { .titulo { font-size: 52px; line-height: 52px; } .titulo-escena { font-size: 52px; line-height: 52px; } .subtitulo { font-size: 30px; line-height: 34px; } }
+
+/* Medidas */
+.ancho { padding-inline: var(--margen); }
+.seccion { padding-top: var(--seccion); }
+.pagina { padding: 32px var(--margen) var(--seccion); }
+.pila > * + * { margin-top: var(--pila, 12px); }
+@media (min-width: 1024px) { .pagina { padding-top: 56px; } }
+
+/* Botones: rectos y finos, como la etiqueta de la prenda. El aire se mide a la letra, no a la caja. */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 13px 28px 12px; border: 1px solid transparent; font-size: 15px; line-height: 20px; text-align: center; text-decoration: none; transition: background-color .1s, color .1s; }
+@supports (text-box: trim-both cap alphabetic) { .boton { text-box: trim-both cap alphabetic; } }
+.principal { background: var(--bordo); color: var(--marfil); }
+.principal:active { background: var(--espresso); }
+.secundario { border-color: var(--bordo); color: var(--bordo); }
+.secundario:active { background: var(--bordo); color: var(--marfil); }
+.ancho-total { width: 100%; }
+@media (hover: hover) {
+  .principal:hover { background: var(--espresso); }
+  .secundario:hover { background: var(--arena); }
+}
+.boton[disabled], .boton[aria-disabled='true'] { background: var(--arena); color: var(--tinta); border-color: transparent; cursor: default; }
+.boton[aria-busy='true'] { cursor: progress; }
+.texto-boton { display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px; color: var(--bordo); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.texto-boton:hover { text-decoration-thickness: 2px; }
+.sobre-bordo .texto-boton, .sobre-bordo .enlace { color: var(--marfil); }
+
+/* Campos: con menos de 16 px el iPhone agranda la pantalla al tocar. */
+.campo { display: block; }
+.campo > label, .rotulo { display: block; font-weight: 600; margin-bottom: 8px; }
+.campo .opcional { font-weight: 400; color: var(--tinta); }
+.entrada { display: block; width: 100%; min-height: 50px; padding: 12px 16px; font-size: 16px; line-height: 24px; background: var(--marfil); border: 1px solid var(--tinta); border-radius: 0; appearance: none; }
+textarea.entrada { min-height: 112px; resize: vertical; }
+/* La cruz para borrar una búsqueda: la del navegador es azul. Ocupa 44 px sin agrandar el campo. */
+[type='search'].entrada { height: 50px; }
+[type='search'].entrada::-webkit-search-cancel-button { appearance: none; mask: none; opacity: 1; width: 44px; height: 44px; margin: -10px -16px -10px 0; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%236E1F36' stroke-width='1.5'%3E%3Cpath d='m1.5 1.5 11 11M12.5 1.5l-11 11'/%3E%3C/svg%3E") center no-repeat; }
+input:is([type='date'], [type='time']).entrada { height: 50px; }
+input:is([type='date'], [type='time']).entrada::-webkit-date-and-time-value { text-align: left; }
+select.entrada { padding-right: 44px; background: var(--marfil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236E1F36' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; }
+/* En los celulares más angostos, lo elegido en una lista y el texto de un botón siguen entrando enteros. */
+@media (max-width: 379px) { select.entrada { padding-inline: 12px 32px; background-position-x: right 12px; } .boton { padding-inline: 16px; } }
+.entrada:focus-visible { outline-offset: -1px; }
+.entrada[aria-invalid='true'] { border: 2px solid var(--bordo); padding: 11px 15px; }
+.ayuda { color: var(--tinta); margin-top: 8px; }
+.error { display: flex; gap: 8px; color: var(--bordo); font-weight: 600; margin-top: 8px; }
+.error::before { content: '!'; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--bordo); color: var(--marfil); font-size: 12px; line-height: 18px; text-align: center; }
+.grupo { display: grid; gap: 20px; }
+
+/* Opciones de una lista: el círculo se ve, el renglón entero se toca. */
+.opciones { display: grid; gap: 8px; }
+.opcion { position: relative; display: grid; grid-template-columns: 20px 1fr auto; gap: 4px 12px; align-items: start; padding: 15px 16px; min-height: 56px; border: 1px solid var(--tinta); cursor: pointer; }
+.opcion input { appearance: none; width: 20px; height: 20px; margin: 2px 0; border: 1px solid var(--tinta); border-radius: 50%; background: var(--marfil); cursor: pointer; }
+.opcion input[type='checkbox'] { border-radius: 0; }
+.opcion input:checked { border: 6px solid var(--bordo); }
+.opcion input[type='checkbox']:checked { border-width: 1px; background: var(--bordo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' fill='none' stroke='%23FBF7EF' stroke-width='2'%3E%3Cpath d='m1 5 3.5 3.5L11 1.5'/%3E%3C/svg%3E") no-repeat center; }
+.opcion:has(input:checked) { border-color: var(--bordo); box-shadow: inset 0 0 0 1px var(--bordo); }
+.opcion:has(input:focus-visible) { outline: 2px solid var(--bordo); outline-offset: 3px; }
+.opcion input:focus-visible { outline: none; }
+.opcion input { scroll-margin-block: 24px 96px; }
+.opcion .detalle { grid-column: 2 / -1; color: var(--tinta); }
+
+.aviso { background: var(--arena); padding: 16px 20px; }
+.aviso > * + * { margin-top: 8px; }
+.separado { border-top: 1px solid var(--linea); }
+
+/* Paneles que entran desde un borde */
+dialog { border: 0; padding: 0; max-width: none; max-height: none; color: inherit; overscroll-behavior: contain; }
+dialog::backdrop { background: var(--espresso); opacity: 0; transition: opacity .28s var(--entrada), display .28s allow-discrete, overlay .28s allow-discrete; }
+dialog[open]::backdrop { opacity: .5; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+.hoja { position: fixed; background: var(--marfil); transform: var(--fuera); transition: transform .28s var(--entrada), display .28s allow-discrete, overlay .28s allow-discrete; }
+.hoja[open] { transform: none; }
+@starting-style { .hoja[open] { transform: var(--fuera); } }
+.hoja.izquierda { --fuera: translateX(-100%); inset: 0 auto 0 0; height: 100dvh; width: 100%; }
+.hoja.inferior { --fuera: translateY(100%); inset: auto 0 0; width: 100%; max-height: 88dvh; overflow-y: auto; scroll-padding-top: 72px; }
+@media (min-width: 700px) { .hoja.inferior { --fuera: translateX(100%); inset: 0 0 0 auto; width: 440px; height: 100dvh; max-height: none; } }
+
+/* El logo, dibujado como escrito a mano. Los tiempos de cada trazo vienen de `marca.ts`. */
+.trazo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazar both; animation-timing-function: var(--trazo); }
+.trazo.gesto { animation-timing-function: var(--entrada); }
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Mientras se espera una respuesta que tarda, un filete se va dibujando donde se tocó: debajo del título de la hoja abierta, en la barra de abajo o, si no, arriba de la página. Nunca llega al final, porque no se sabe cuánto falta. */
+.en-camino, .hoja:has([aria-busy='true']) .hoja-cabeza::after, :is(.barra-compra, .panel-guardar):has([aria-busy='true'])::after { --tarda: .3s; height: 3px; background: var(--bordo); transform: scaleX(0); transform-origin: 0 50%; animation: avanzar 9s var(--tarda) cubic-bezier(.08, .7, .2, 1) forwards; pointer-events: none; }
+.en-camino { position: fixed; inset: 0 0 auto; z-index: 20; }
+.hoja:has([aria-busy='true']) .hoja-cabeza::after { content: ''; position: absolute; inset: auto 0 4px; height: 2px; }
+:is(.barra-compra, .panel-guardar):has([aria-busy='true'])::after { content: ''; position: absolute; inset: -1px 0 auto; }
+body:has(:is(.hoja[open], .panel-guardar) [aria-busy='true']) > .en-camino { display: none; }
+@media (max-width: 699px) { body:has(.barra-compra [aria-busy='true']) > .en-camino { display: none; } }
+@keyframes avanzar { to { transform: scaleX(.94); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { transition: none !important; animation-duration: .01ms !important; animation-delay: var(--tarda, 0s) !important; scroll-behavior: auto !important; }
+}

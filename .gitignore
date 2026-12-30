@@ -1,0 +1,23 @@
+node_modules
+build
+build-publica
+.vercel
+.react-router
+datos
+datos-*
+# El archivo del pase trae datos de clientas: no se guarda acá, se llame como se llame.
+pase/*.json
+/*.json
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vercel.json
+.env
+.env.*
+*.log
+*.tsbuildinfo
+resultados
+pruebas/.datos
+.DS_Store
+# Lo que se baja del panel anterior: tiene precios, costos y datos de verdad.
+FRODA_Datos*

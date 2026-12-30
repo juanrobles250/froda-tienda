@@ -1,0 +1,59 @@
+{
+  "name": "froda-tienda",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build && node servidor/comprimir.mjs",
+    "start": "node servidor/iniciar.mjs",
+    "tipos": "react-router typegen && tsc --noEmit",
+    "prueba": "vitest run",
+    "prueba:unidad": "vitest run --project unidad",
+    "prueba:modulo": "vitest run --project modulo",
+    "prueba:postgres": "node pruebas/en-postgres.mjs",
+    "prueba:vercel": "node pruebas/publicada/en-vercel.mjs",
+    "prueba:publicada": "vitest run --project publicada && playwright test --config=publicada.config.ts",
+    "prueba:navegador": "playwright test",
+    "sembrar": "node semilla/correr.mjs",
+    "pasar": "node pase/correr.mjs",
+    "sin-reales": "node pase/sin-reales.mjs",
+    "celular": "node servidor/iniciar.mjs --celular",
+    "publicar:armar": "node publicar/armar.mjs",
+    "publicar:mirar": "node pruebas/publicada/mostrar.mjs",
+    "publicar:base": "node publicar/base.mjs",
+    "publicar:instalar": "node publicar/instalar.mjs",
+    "publicar:subir": "node publicar/subir.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@react-router/node": "^8.5.5",
+    "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.8",
+    "pg": "8.23.1",
+    "qr": "0.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/noto-serif": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@react-router/dev": "^8.5.5",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "aviso": "Cuentas del modo local, solo para probar en esta computadora. No sirven para nada más y no existen en la tienda publicada.",
+  "equipo": { "mail": "equipo@froda.test", "clave": "equipo-de-prueba-froda", "nombre": "Equipo de prueba" },
+  "clienta": { "mail": "clienta@froda.test", "clave": "clienta-de-prueba-froda", "nombre": "Carla Prueba" }
+}
